@@ -12,7 +12,7 @@ mtcnn = MTCNN(image_size=160, margin=20)
 model = InceptionResnetV1(pretrained="vggface2").eval()
 
 embeddings, labels = [], []
-for person in people[:10]:
+for person in people[:50]:
     for img_path in sorted(person.glob("*.jpg"))[:10]:
         face = mtcnn(Image.open(img_path).convert("RGB"))
         if face is None:
