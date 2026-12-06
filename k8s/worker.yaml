@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      hostAliases:
+        - ip: "172.20.0.3"
+          hostnames: ["redpanda"]
+        - ip: "172.20.0.4"
+          hostnames: ["postgres"]
+      containers:
+        - name: worker
+          image: photo-worker:0.1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: KAFKA_BOOTSTRAP
+              value: "redpanda:9092"
+            - name: PG_HOST
+              value: "postgres"
+          resources:
+            requests:
+              memory: "512Mi"
+              

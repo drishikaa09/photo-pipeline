@@ -1,3 +1,4 @@
+import os
 import json
 from pathlib import Path
 
@@ -9,7 +10,7 @@ from pgvector.psycopg import register_vector
 from PIL import Image
 
 conn = psycopg.connect(
-    "host=127.0.0.1 port=5432 dbname=postgres user=postgres password=postgres",
+    f"host={os.environ.get('PG_HOST', '127.0.0.1')} port=5432 dbname=postgres user=postgres password=postgres",
     autocommit=True,
 )
 conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
@@ -24,7 +25,7 @@ mtcnn = MTCNN(image_size=160, margin=20)
 model = InceptionResnetV1(pretrained="vggface2").eval()
 
 c = Consumer({
-    "bootstrap.servers": "localhost:19092",
+    "bootstrap.servers": os.environ.get("KAFKA_BOOTSTRAP", "localhost:19092"),
     "group.id": "embed-workers",
     "auto.offset.reset": "earliest",
 })

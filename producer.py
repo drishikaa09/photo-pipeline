@@ -1,12 +1,11 @@
 import json
+import sys
 from pathlib import Path
 
 from confluent_kafka import Producer
 
-root = Path("data/lfw_home/lfw_funneled")
-people = [p for p in sorted(root.iterdir())
-          if p.is_dir() and len(list(p.glob("*.jpg"))) >= 10][:3]
-paths = [str(img) for p in people for img in sorted(p.glob("*.jpg"))[:10]]
+limit = int(sys.argv[1]) if len(sys.argv) > 1 else 500
+paths = [p.as_posix() for p in sorted(Path("sample").rglob("*.jpg"))][:limit]
 
 producer = Producer({"bootstrap.servers": "localhost:19092"})
 for path in paths:
