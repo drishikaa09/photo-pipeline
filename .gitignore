@@ -226,3 +226,6 @@ data/
 *.npy
 
 sample/
+.terraform/
+*.tfstate
+*.tfstate.*
