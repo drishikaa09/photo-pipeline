@@ -9,6 +9,6 @@ paths = [p.as_posix() for p in sorted(Path("sample").rglob("*.jpg"))][:limit]
 
 producer = Producer({"bootstrap.servers": "localhost:19092"})
 for path in paths:
-    producer.produce("image-uploaded", json.dumps({"image_path": path}).encode())
+    producer.produce("image-uploaded", key=path.encode(), value=json.dumps({"image_path": path}).encode())
 producer.flush()
 print("sent", len(paths), "events")

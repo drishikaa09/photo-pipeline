@@ -13,9 +13,9 @@ spec:
         app: worker
     spec:
       hostAliases:
-        - ip: "172.20.0.3"
-          hostnames: ["redpanda"]
         - ip: "172.20.0.4"
+          hostnames: ["redpanda"]
+        - ip: "172.20.0.5"
           hostnames: ["postgres"]
       containers:
         - name: worker
@@ -26,6 +26,8 @@ spec:
               value: "redpanda:9092"
             - name: PG_HOST
               value: "postgres"
+            - name: OMP_NUM_THREADS
+              value: "1"
           resources:
             requests:
               memory: "512Mi"
