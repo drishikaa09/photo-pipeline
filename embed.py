@@ -1,8 +1,9 @@
 from pathlib import Path
+
 import numpy as np
 import torch
-from PIL import Image
 from facenet_pytorch import MTCNN, InceptionResnetV1
+from PIL import Image
 
 root = Path("data/lfw_home/lfw_funneled")
 people = [p for p in sorted(root.iterdir())

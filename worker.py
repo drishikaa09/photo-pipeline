@@ -1,5 +1,5 @@
-import os
 import json
+import os
 from pathlib import Path
 
 import psycopg
@@ -55,7 +55,7 @@ try:
                 (path, person, emb),
             )
             print("stored:", path)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - keep consuming if one message fails
             print("failed:", msg.value(), "->", e)
 finally:
     c.close()
