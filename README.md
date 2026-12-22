@@ -1,3 +1,4 @@
+![CI](https://github.com/drishikaa09/photo-pipeline/actions/workflows/ci.yml/badge.svg)
 ## Phase 1: face clustering (LFW)
 - Model: facenet-pytorch (InceptionResnetV1, VGGFace2 weights), 512-d embeddings
 - Clustering: DBSCAN on L2-normalized embeddings, min_samples=3
