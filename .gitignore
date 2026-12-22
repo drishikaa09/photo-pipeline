@@ -229,3 +229,5 @@ sample/
 .terraform/
 *.tfstate
 *.tfstate.*
+out/
+spark.log

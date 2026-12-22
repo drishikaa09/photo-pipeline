@@ -1,0 +1,5 @@
+FROM photo-worker:0.1
+RUN apt-get update && apt-get install -y --no-install-recommends default-jre-headless procps && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir pyspark==3.5.3 pandas==2.1.4 pyarrow==15.0.2
+COPY spark_embed.py .
+CMD ["python", "spark_embed.py"]
