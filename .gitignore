@@ -231,3 +231,7 @@ sample/
 *.tfstate.*
 out/
 spark.log
+.venv-search/
+clip_paths.json
+.agents/
+.claude/

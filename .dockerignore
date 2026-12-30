@@ -3,3 +3,4 @@ data/
 *.npy
 .git/
 out/
+.venv-search/
