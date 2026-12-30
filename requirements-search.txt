@@ -1,0 +1,5 @@
+faiss-cpu==1.16.1
+numpy==2.4.6
+open_clip_torch==4.3.0
+pillow==13.0.0
+streamlit==1.69.0
